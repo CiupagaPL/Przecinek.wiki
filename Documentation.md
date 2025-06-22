@@ -1,5 +1,5 @@
 ## Creating and Manipulating Windows
-To manage windows in your project, include the **{,} Przecinek Window** header file `#include "src/base.h"` at the top of your code.
+To manage windows in your project, include the **{,} Przecinek Window** header file `#include "src/window.h"` at the top of your code.
 
 ### Creating Window
 To create a window, simply use `pWindowCreate()` function:

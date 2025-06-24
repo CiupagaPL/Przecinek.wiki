@@ -15,3 +15,22 @@ To create a window, simply use `pWindowCreate()` function:
 - `bool pDebugOn` (default: `false`):
   - value `true` prints potential errors and warnings to the console. On Windows this also opens a console window,
   - value `false` suppresses error and warning messages.
+
+### Changing Window Title
+To change window title use `pWindowSetTitle()` function:
+```
+void pWindowSetTitle(const char* pTitle);
+```
+- `const char* pTitle` (default: `{,}`, max: `256`).
+
+### Changing Window Background Color
+To change window background color use `pWindowSetBackground()` function:
+```
+void pWindowSetBackground(unsigned int pRed, unsigned int pGreen, unsigned int pBlue);
+```
+- `unsigned int pRed` (default: `0`),
+  - value `> 255` changes to `255`,
+- `unsigned int pGreen` (default: `0`),
+  - value `> 255` changes to `255`,
+- `unsigned int pBlue` (default: `0`),
+  - value `> 255` changes to `255`.

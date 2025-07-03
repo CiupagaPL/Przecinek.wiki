@@ -7,4 +7,4 @@ Remember that Przecinek consists of three main components:
 
 ## Wiki Status
 > Status: **[Work in Progress]**;<br>
-> Last Updated: **22-06-2025**;
+> Last Updated: **03-07-2025**;

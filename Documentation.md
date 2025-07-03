@@ -131,7 +131,7 @@ When creating a window loop you should always use this code:
     pEventHandle();
     if(!pWindowOn()) { break; }
 
-    /*All your stuff to be checked or updated*/
+    /* All your stuff to be checked or updated */
   }
 ```
 - `while(pWindowOn()){ ... }` creates loop only if Window is properly opened,

@@ -1,33 +1,31 @@
-# Documentation
-
-## Example Setup
-If you're starting with your new project try to run this code at the beginning:
+# Example Setup
+**To check if Przecinek works properly test this code**. If it doesn't work properly then check if you have compiled your project with Przecinek properly and if you haven't messed up anything with directories.
 
 ### C
 ```
 #include <stdio.h>
+#include "head/window.h"
 
-#include "src/window.h"
+int main(void){
+  pDebug(true);
+  pWindow testWindow=pWindowCreate(1280,720,1);
+  pWindowSetBackground(&testWindow,255,255,255);
 
-int main(void) {
-  pWindowCreate(1280, 720, 1, true);
-  pWindowSetBackground(255, 255, 255);
+  while(testWindow.on){
+    pWindowHandle(&testWindow);
+    if(!testWindow.on){ break; }
 
-  while(pWindowOn()) {
-    pEventHandle();
-    if(!pWindowOn()) { break; }
-
-    if(pEventKeyPress("r")) {
-      pWindowSetBackground(255, 0, 0);
-      printf("Changed background color to red,\n");
+    if(pKeyPress("r")){
+      pWindowSetBackground(&testWindow,255,0,0);
+      printf("Changed Background Color to Red,\n");
       fflush(stdout);
-    } if(pEventKeyPress("g")) {
-      pWindowSetBackground(0, 255, 0);
-      printf("Changed background color to green,\n");
+    } if(pKeyPress("g")){
+      pWindowSetBackground(&testWindow,0,255,0);
+      printf("Changed Background Color to Green,\n");
       fflush(stdout);
-    } if(pEventKeyPress("b")) {
-      pWindowSetBackground(0, 0, 255);
-      printf("Changed background color to blue,\n");
+    } if(pKeyPress("b")){
+      pWindowSetBackground(&testWindow,0,0,255);
+      printf("Changed Background Color to Blue,\n");
       fflush(stdout);
     }
   }
@@ -40,28 +38,28 @@ int main(void) {
 ```
 #include <iostream>
 using namespace std;
+#include "head/window.h"
 
-#include "src/window.h"
+int main(void){
+  pDebug(true);
+  pWindow testWindow=pWindowCreate(1280,720,1);
+  pWindowSetBackground(&testWindow,255,255,255);
 
-int main(void) {
-  pWindowCreate(1280, 720, 1, true);
-  pWindowSetBackground(255, 255, 255);
+  while(testWindow.on){
+    pWindowHandle(&testWindow);
+    if(!testWindow.on){ break; }
 
-  while(pWindowOn()) {
-    pEventHandle();
-    if(!pWindowOn()) { break; }
-
-    if(pEventKeyPress("r")) {
-      pWindowSetBackground(255, 0, 0);
-      cout<<"Changed background color to red,\n";
+    if(pKeyPress("r")){
+      pWindowSetBackground(&testWindow,255,0,0);
+      cout<<"Changed Background Color to Red,\n";
       fflush(stdout);
-    } if(pEventKeyPress("g")) {
-      pWindowSetBackground(0, 255, 0);
-      cout<<"Changed background color to green,\n";
+    } if(pKeyPress("g")){
+      pWindowSetBackground(&testWindow,0,255,0);
+      cout<<"Changed Background Color to Green,\n";
       fflush(stdout);
-    } if(pEventKeyPress("b")) {
-      pWindowSetBackground(0, 0, 255);
-      cout<<"Changed background color to blue,\n";
+    } if(pKeyPress("b")){
+      pWindowSetBackground(&testWindow,0,0,255);
+      cout<<"Changed Background Color to Blue,\n";
       fflush(stdout);
     }
   }
@@ -69,6 +67,59 @@ int main(void) {
   return 0;
 }
 ```
+
+# Structure List
+## pStatus / "przecinek"
+`pStatus` is by default used by `przecinek` variable (*yes, I had to name it with the project's name* >.<). **It stores global variables like display parameters and mouse cursor position**.
+
+- **przecinek.display.width** [*unsigned int*] Stores Current Display Width;
+- **przecinek.display.height** [*unsigned int*] Stores Current Display Height;<br><br>
+- **przecinek.cursor.x** [*unsigned int*] Stores Global Cursor X Position;
+- **przecinek.cursor.y** [*unsigned int*] Stores Global Cursor Y Position;
+
+You can access `pStatus`, thought I don't know why would you even want use it c.c
+
+## pScreen / pCursor
+Those two were only made for `pStatus` structure, thought there might be a case when you can use them.
+
+- **display.width** [*unsigned int*];
+- **display.height** [*unsigned int*];<br><br>
+- **cursor.x** [*unsigned int*];
+- **cursor.y** [*unsigned int*];
+
+## pWindow
+**This structure stores information about the window you create**. It's returned by `pWindowCreate( ... )` function.
+
+- **window.ID** [*unsigned int*] Modifying it Might Break Current Session; Debug Only<br><br>
+- **window.on** [*bool (semi-read-only)*] Checks if Window is On
+- **window.active** [*bool (semi-read-only)*] Checks if Window is Active<br><br>
+- **window.x** [*unsigned int (semi-read-only)*] Checks for Window X Position
+- **window.y** [*unsigned int (semi-read-only)*] Checks for Window Y Position
+- **window.width** [*unsigned int (semi-read-only)*] Checks for Window Width
+- **window.height** [*unsigned int (semi-read-only)*] Checks for Window Height
+- **window.mode** [*unsigned int (semi-read-only)*] Indicates Window Mode
+  - Value `== 0` Makes Window Resizable and Minimizable
+  - Value `== 1` Makes Window Minimizable Only
+  - Value `>= 2` Disables Both
+- **window.title** [*char[256] (semi-read-only)*] Checks for the Window Title
+- **window.red** [*unsigned int (semi-read-only)*] Checks for the Background Color Red Value
+  - Value `>= 255` Changes to `255`
+- **window.green** [*unsigned int (semi-read-only)*] Checks for the Background Color Green Value
+  - Value `>= 255` Changes to `255`
+- **window.blue** [*unsigned int (semi-read-only)*] Checks for the Background Color Blue Value
+  - Value `>= 255` Changes to `255`
+
+> [!NOTE]
+> `... (semi-read-only)` indicates, that after every `pWindowHandle( ... )` certain window value is refreshed to an actual value.
+
+Many functions use `pWindow` as a parameter. **To properly handle windows existance on screen you should use `pWindowHandle( ... )` for every loop frame**.
+> [!IMPORTANT]
+> **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.
+
+# Function List
+## TODO
+
+# Old Wiki
 
 ## Creating and Manipulating Windows
 To manage windows in your project, include the **{,} Przecinek Window** header file `#include "src/window.h"` at the top of your code.

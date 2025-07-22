@@ -72,20 +72,20 @@ int main(void){
 ## pStatus / "przecinek"
 `pStatus` is by default used by `przecinek` variable (*yes, I had to name it with the project's name* >.<). **It stores global variables like display parameters and mouse cursor position**.
 
-- **przecinek.display.width** [*unsigned int*] Stores Current Display Width;
-- **przecinek.display.height** [*unsigned int*] Stores Current Display Height;<br><br>
-- **przecinek.cursor.x** [*unsigned int*] Stores Global Cursor X Position;
-- **przecinek.cursor.y** [*unsigned int*] Stores Global Cursor Y Position;
+- **przecinek.display.width** [*unsigned int*] Stores Current Display Width
+- **przecinek.display.height** [*unsigned int*] Stores Current Display Height<br><br>
+- **przecinek.cursor.x** [*unsigned int*] Stores Global Cursor X Position
+- **przecinek.cursor.y** [*unsigned int*] Stores Global Cursor Y Position
 
 You can access `pStatus`, thought I don't know why would you even want use it c.c
 
 ## pScreen / pCursor
 Those two were only made for `pStatus` structure, thought there might be a case when you can use them.
 
-- **display.width** [*unsigned int*];
-- **display.height** [*unsigned int*];<br><br>
-- **cursor.x** [*unsigned int*];
-- **cursor.y** [*unsigned int*];
+- **display.width** [*unsigned int*]
+- **display.height** [*unsigned int*]<br><br>
+- **cursor.x** [*unsigned int*]
+- **cursor.y** [*unsigned int*]
 
 ## pWindow
 **This structure stores information about the window you create**. It's returned by `pWindowCreate( ... )` function.
@@ -227,119 +227,119 @@ You can check if certain key was active via `pEventKeyLast( ... )`:
 You can check if Caps Lock is on via `bool pEventCapsOn()`.
 
 # Key Code List
-## Special Keys:
-  - `"ESC"`, `"esc"` or `"Esc"` for **Escape** Key,
-  - `"TAB"`, `"tab"` or `"Tab"` for **Tabulator** Key,
-  - `"CAPS"`, `"caps"` or `"Caps"` for **Caps Lock** Key,
-  - `"LSHIFT"`, `"lshift"` or `"LShift"` for **Left Shift** Key,
-  - `"LCTRL"`, `"lctrl"` or `"LCtrl"` for **Left Control** Key,
-  - `"LMOD"`, `"lmod"` or `"LMod"` for **Left Windows** Key,
-  - `"LALT"`, `"lalt"` or `"LAlt"` for **Left Alt** Key,
-  - `"SPACE"`, `"space"` or `"Space"` for **Space** Key,
-  - `"RALT"`, `"ralt"` or `"RAlt"` for **Right Alt** Key,
-  - `"RWIN"`, `"rwin"` or `"RWin"` for **Right Windows** Key,
-  - `"MENU"`, `"menu"` or `"Menu"` for **Menu** Key,
-  - `"RCTRL"`, `"rctrl"` or `"RCtrl"` for **Right Control** Key,
-  - `"RSHIFT"`, `"rshift"` or `"RShift"` for **Right Shift** Key,
-  - `"ENTER"`, `"enter"` or `"Enter"` for **Enter** Key,
-  - `"BACKSPACE"`, `"backspace"` or `"Backspace"` for **Backspace** Key.
-## F1-F12 Keys:
-  - `"F1"` or `"f1"` for **F1** Key,
-  - `"F1"` or `"f2"` for **F2** Key,
-  - `"F1"` or `"f3"` for **F3** Key,
-  - `"F1"` or `"f4"` for **F4** Key,
-  - `"F1"` or `"f5"` for **F5** Key,
-  - `"F1"` or `"f6"` for **F6** Key,
-  - `"F1"` or `"f7"` for **F7** Key,
-  - `"F1"` or `"f8"` for **F8** Key,
-  - `"F1"` or `"f9"` for **F9** Key,
-  - `"F1"` or `"f10"` for **F10** Key,
-  - `"F1"` or `"f11"` for **F11** Key,
-  - `"F1"` or `"f12"` for **F12** Key.
-## Arrow Keys:
-  - `"LARROW"`, `"larrow"` or `"LArrow"` for **Left Arrow** Key,
-  - `"DARROW"`, `"darrow"` or `"DArrow"` for **Down Arrow** Key,
-  - `"RARROW"`, `"rarrow"` or `"RArrow"` for **Right Arrow** Key,
-  - `"UARROW"`, `"uarrow"` or `"UArrow"` for **Up Arrow** Key.
-## Even More Special Keys:
-  - `"PRINTSCRN"`, `"printscrn"` or `"PrintScrn"` for **Print Screen** Key,
-  - `"SCROLLLOCK"`, `"scrolllock"` or `"ScrollLock"` for **Scroll Lock** Key,
-  - `"PAUSEBREAK"`, `"pausebreak"` or `"PauseBreak"` for **Pause | Break** Key,
-  - `"INS"`, `"ins"` or `"Ins"` for **Ins** Key,
-  - `"HOME"`, `"home"` or `"Home"` for **Home** Key,
-  - `"PAGEU"`, `"pageu"` or `"PageU"` for **Page Up** Key,
-  - `"DEL"`, `"del"` or `"Del"` for **Delete** Key,
-  - `"END"`, `"end"` or `"End"` for **End** Key,
-  - `"PAGED"`, `"paged"` or `"PageD"` for **Page Down** Key.
-## A-Z Keys:
-  - `"Q"` or `"q"` for **Q** Key,
-  - `"W"` or `"w"` for **W** Key,
-  - `"E"` or `"e"` for **E** Key,
-  - `"R"` or `"r"` for **R** Key,
-  - `"T"` or `"t"` for **T** Key,
-  - `"Y"` or `"y"` for **Y** Key,
-  - `"U"` or `"u"` for **U** Key,
-  - `"I"` or `"i"` for **I** Key,
-  - `"O"` or `"o"` for **O** Key,
-  - `"P"` or `"p"` for **P** Key,
-  - `"A"` or `"a"` for **A** Key,
-  - `"S"` or `"s"` for **S** Key,
-  - `"D"` or `"d"` for **D** Key,
-  - `"F"` or `"f"` for **F** Key,
-  - `"G"` or `"g"` for **G** Key,
-  - `"H"` or `"h"` for **H** Key,
-  - `"J"` or `"j"` for **J** Key,
-  - `"K"` or `"k"` for **K** Key,
-  - `"L"` or `"l"` for **L** Key,
-  - `"Z"` or `"z"` for **Z** Key,
-  - `"X"` or `"x"` for **X** Key,
-  - `"C"` or `"c"` for **C** Key,
-  - `"V"` or `"v"` for **V** Key,
-  - `"B"` or `"b"` for **B** Key,
-  - `"N"` or `"n"` for **N** Key,
-  - `"M"` or `"m"` for **M** Key,
-## 0-9 Keys:
-  - `"1"` for **1** Key,
-  - `"2"` for **2** Key,
-  - `"3"` for **3** Key,
-  - `"4"` for **4** Key,
-  - `"5"` for **5** Key,
-  - `"6"` for **6** Key,
-  - `"7"` for **7** Key,
-  - `"8"` for **8** Key,
-  - `"9"` for **9** Key,
-  - `"0"` for **0** Key,
-## Other Keys:
-  - `"`"`:
-    - without LShift: **`** Key,
-    - with LShift: **~** Key.
-  - `","`:
-    - without LShift: **,** Key,
-    - with LShift: **<** Key.
-  - `"."`:
-    - without LShift: **.** Key,
-    - with LShift: **>** Key.
-  - `"/"`:
-    - without LShift: **/** Key,
-    - with LShift: **?** Key.
-  - `";"`:
-    - without LShift: **;** Key,
-    - with LShift: **:** Key.
-  - `"'"`:
-    - without LShift: **'** Key,
-    - with LShift: **"** Key.
-  - `"\\"`:
-    - without LShift: **\** Key,
-    - with LShift: **|** Key.
-  - `"["`:
-    - without LShift: **[** Key,
-    - with LShift: **{** Key.
-  - `"]"`:
-    - without LShift: **]** Key,
-    - with LShift: **}** Key.
-  - `"-"`:
-    - without LShift: **-** Key,
-    - with LShift: **_** Key.
-  - `"="`:
-    - without LShift: **=** Key,
-    - with LShift: **+** Key.
+## Special Keys
+  - `"ESC"`, `"esc"` or `"Esc"` for **Escape** Key
+  - `"TAB"`, `"tab"` or `"Tab"` for **Tabulator** Key
+  - `"CAPS"`, `"caps"` or `"Caps"` for **Caps Lock** Key
+  - `"LSHIFT"`, `"lshift"` or `"LShift"` for **Left Shift** Key
+  - `"LCTRL"`, `"lctrl"` or `"LCtrl"` for **Left Control** Key
+  - `"LMOD"`, `"lmod"` or `"LMod"` for **Left Windows** Key
+  - `"LALT"`, `"lalt"` or `"LAlt"` for **Left Alt** Key
+  - `"SPACE"`, `"space"` or `"Space"` for **Space** Key
+  - `"RALT"`, `"ralt"` or `"RAlt"` for **Right Alt** Key
+  - `"RWIN"`, `"rwin"` or `"RWin"` for **Right Windows** Key
+  - `"MENU"`, `"menu"` or `"Menu"` for **Menu** Key
+  - `"RCTRL"`, `"rctrl"` or `"RCtrl"` for **Right Control** Key
+  - `"RSHIFT"`, `"rshift"` or `"RShift"` for **Right Shift** Key
+  - `"ENTER"`, `"enter"` or `"Enter"` for **Enter** Key
+  - `"BACKSPACE"`, `"backspace"` or `"Backspace"` for **Backspace** Key
+## F1-F12 Keys
+  - `"F1"` or `"f1"` for **F1** Key
+  - `"F1"` or `"f2"` for **F2** Key
+  - `"F1"` or `"f3"` for **F3** Key
+  - `"F1"` or `"f4"` for **F4** Key
+  - `"F1"` or `"f5"` for **F5** Key
+  - `"F1"` or `"f6"` for **F6** Key
+  - `"F1"` or `"f7"` for **F7** Key
+  - `"F1"` or `"f8"` for **F8** Key
+  - `"F1"` or `"f9"` for **F9** Key
+  - `"F1"` or `"f10"` for **F10** Key
+  - `"F1"` or `"f11"` for **F11** Key
+  - `"F1"` or `"f12"` for **F12** Key
+## Arrow Keys
+  - `"LARROW"`, `"larrow"` or `"LArrow"` for **Left Arrow** Key
+  - `"DARROW"`, `"darrow"` or `"DArrow"` for **Down Arrow** Key
+  - `"RARROW"`, `"rarrow"` or `"RArrow"` for **Right Arrow** Key
+  - `"UARROW"`, `"uarrow"` or `"UArrow"` for **Up Arrow** Key
+## Even More Special Keys
+  - `"PRINTSCRN"`, `"printscrn"` or `"PrintScrn"` for **Print Screen** Key
+  - `"SCROLLLOCK"`, `"scrolllock"` or `"ScrollLock"` for **Scroll Lock** Key
+  - `"PAUSEBREAK"`, `"pausebreak"` or `"PauseBreak"` for **Pause | Break** Key
+  - `"INS"`, `"ins"` or `"Ins"` for **Ins** Key
+  - `"HOME"`, `"home"` or `"Home"` for **Home** Key
+  - `"PAGEU"`, `"pageu"` or `"PageU"` for **Page Up** Key
+  - `"DEL"`, `"del"` or `"Del"` for **Delete** Key
+  - `"END"`, `"end"` or `"End"` for **End** Key
+  - `"PAGED"`, `"paged"` or `"PageD"` for **Page Down** Key
+## A-Z Keys
+  - `"Q"` or `"q"` for **Q** Key
+  - `"W"` or `"w"` for **W** Key
+  - `"E"` or `"e"` for **E** Key
+  - `"R"` or `"r"` for **R** Key
+  - `"T"` or `"t"` for **T** Key
+  - `"Y"` or `"y"` for **Y** Key
+  - `"U"` or `"u"` for **U** Key
+  - `"I"` or `"i"` for **I** Key
+  - `"O"` or `"o"` for **O** Key
+  - `"P"` or `"p"` for **P** Key
+  - `"A"` or `"a"` for **A** Key
+  - `"S"` or `"s"` for **S** Key
+  - `"D"` or `"d"` for **D** Key
+  - `"F"` or `"f"` for **F** Key
+  - `"G"` or `"g"` for **G** Key
+  - `"H"` or `"h"` for **H** Key
+  - `"J"` or `"j"` for **J** Key
+  - `"K"` or `"k"` for **K** Key
+  - `"L"` or `"l"` for **L** Key
+  - `"Z"` or `"z"` for **Z** Key
+  - `"X"` or `"x"` for **X** Key
+  - `"C"` or `"c"` for **C** Key
+  - `"V"` or `"v"` for **V** Key
+  - `"B"` or `"b"` for **B** Key
+  - `"N"` or `"n"` for **N** Key
+  - `"M"` or `"m"` for **M** Key
+## 0-9 Keys
+  - `"1"` for **1** Key
+  - `"2"` for **2** Key
+  - `"3"` for **3** Key
+  - `"4"` for **4** Key
+  - `"5"` for **5** Key
+  - `"6"` for **6** Key
+  - `"7"` for **7** Key
+  - `"8"` for **8** Key
+  - `"9"` for **9** Key
+  - `"0"` for **0** Key
+## Other Keys
+  - `"`"`
+    - without LShift: **`** Key
+    - with LShift: **~** Key
+  - `","`
+    - without LShift: **,** Key
+    - with LShift: **<** Key
+  - `"."`
+    - without LShift: **.** Key
+    - with LShift: **>** Key
+  - `"/"`
+    - without LShift: **/** Key
+    - with LShift: **?** Key
+  - `";"`
+    - without LShift: **;** Key
+    - with LShift: **:** Key
+  - `"'"`
+    - without LShift: **'** Key
+    - with LShift: **"** Key
+  - `"\\"`
+    - without LShift: **\** Key
+    - with LShift: **|** Key
+  - `"["`
+    - without LShift: **[** Key
+    - with LShift: **{** Key
+  - `"]"`
+    - without LShift: **]** Key
+    - with LShift: **}** Key
+  - `"-"`
+    - without LShift: **-** Key
+    - with LShift: **_** Key
+  - `"="`
+    - without LShift: **=** Key
+    - with LShift: **+** Key

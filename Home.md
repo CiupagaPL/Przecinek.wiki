@@ -1,4 +1,5 @@
-# Start Page
+![Przecinek](https://github.com/CiupagaPL/CiupagaPL/blob/main/src/Przecinek_general.png)
+## Start Page
 **Welcome to the Przecinek Wiki**!<br>
 Remember that Przecinek consists of three main components:
 - **{,} Window** which can be included via `#include "head/window.h"`,

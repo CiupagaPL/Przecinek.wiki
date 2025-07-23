@@ -119,7 +119,7 @@ Many functions use `pWindow` as a parameter. **To properly handle windows exista
 > **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.
 
 # Function List
-## pWindowCreate( ... )
+## pWindowCreate()
 **This function creates a window and returns all of its values**. You should use it after creation of `pWindow` structure. If everything worked fine then a new window should be pushed into your operating system memory.
 
 ```
@@ -137,7 +137,7 @@ Every error message returned from this function indicates that no display could 
 > [!IMPORTANT]
 > **You can have maximal amount of 64 windows working at the same time**.
 
-## pWindowSetPosition( ... )
+## pWindowSetPosition()
 **This function is used to set the window position on display**.
 
 ```
@@ -150,11 +150,11 @@ pWindowSetPosition(&window,x,y);
 
 **This function won't work if the window is off**.
 
-## pWindowSetTitle( ... )
+## pWindowSetTitle()
 **This function is used to set the window title**.
 
 ```
-pWindowSetPosition(&window,"{,}");
+pWindowSetTitle(&window,"{,}");
 ```
 
 - **window** [*pWindow**] Selects a Window
@@ -162,11 +162,11 @@ pWindowSetPosition(&window,"{,}");
 
 **This function won't work if the window is off**.
 
-## pWindowSetBackground( ... )
+## pWindowSetBackground()
 **This function is used to set the window background color**.
 
 ```
-pWindowSetPosition(&window,red,green,blue);
+pWindowSetBackground(&window,red,green,blue);
 ```
 
 - **window** [*pWindow**] Selects Window
@@ -179,7 +179,7 @@ pWindowSetPosition(&window,red,green,blue);
 
 **This function won't work if the window is off**.
 
-## pWindowHandle( ... )
+## pWindowHandle()
 **This function displays window, updates it and receives global and local input**. It should be used every loop frame. When not using it window might disapear, crash or work weirdly.
 
 ```
@@ -193,7 +193,7 @@ while(window.on){
 
 This function refreshes all window values. **This function won't work if the window is off**.
 
-## pKeyPress( ... )
+## pKeyPress()
 **It checks if certain key is pressed for an active window**.
 
 ```
@@ -202,7 +202,7 @@ pKeyPress(key);
 
 - **key** [*const char**] Selects Key to Check For
 
-## pKeyHold( ... )
+## pKeyHold()
 **It checks if certain key is being hold for an active window**.
 
 ```

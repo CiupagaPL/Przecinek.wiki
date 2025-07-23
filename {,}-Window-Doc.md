@@ -1,3 +1,5 @@
+![Przecinek Window](https://github.com/CiupagaPL/CiupagaPL/blob/main/src/Przecinek_window.png)
+
 # Example Setup
 **To check if Przecinek works properly test this code**. If it doesn't work properly then check if you have compiled your project with Przecinek properly and if you haven't messed up anything with directories.
 
@@ -112,119 +114,84 @@ Those two were only made for `pStatus` structure, thought there might be a case 
 > [!NOTE]
 > `... (semi-read-only)` indicates, that after every `pWindowHandle( ... )` certain window value is refreshed to an actual value.
 
-Many functions use `pWindow` as a parameter. **To properly handle windows existance on screen you should use `pWindowHandle( ... )` for every loop frame**.
+Many functions use `pWindow` as a parameter. **To properly handle windows existance on screen you should use** `pWindowHandle( ... )` **for every loop frame**.
 > [!IMPORTANT]
 > **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.
 
 # Function List
-## TODO
+## pWindowCreate( ... )
+**This function creates a window and returns all of its values**. You should use it after creation of `pWindow` structure. If everything worked fine then a new window should be pushed into your operating system memory.
 
-# Old Wiki
-
-## Creating and Manipulating Windows
-To manage windows in your project, include the **{,} Przecinek Window** header file `#include "src/window.h"` at the top of your code.
-
-### Creating Window
-To create a window, simply use `pWindowCreate( ... )` function:
 ```
-  pWindowCreate(unsigned int pWidth, unsigned int pHeight, unsigned int pMode, bool pDebugOn);
-```
-- `unsigned int pWidth` (default: `0`),
-- `unsigned int pHeight` (default: `0`),
-- `unsigned int pMode` (default: `0`):
-  - value `0` makes window resizable and minimizable (`_ □ X`),
-  - value `1` makes window only minimizable  (`_   X`),
-  - value `>= 2` disables both (`    X`).
-- `bool pDebugOn` (default: `false`):
-  - value `true` prints potential errors and warnings to the console. On Windows this also opens a console window,
-  - value `false` suppresses error and warning messages.
-
-You can get all the values via:
-- `bool pWindowOn()` (from: `void pWindowCreate( ... )`),
-- `unsigned int pWindowWidth()` (from: `unsigned int pWidth`),
-- `unsigned int pWindowHeight()` (from: `unsigned int pHeight`),
-- `unsigned int pWindowMode()` (from: `unsigned int pMode`),
-- `bool pDebugOn()` (from: `bool pDebugOn`).
-
-### Changing Window Title
-To change the window title use `pWindowSetTitle( ... )` function:
-```
-void pWindowSetTitle(const char* pTitle);
-```
-- `const char* pTitle` (default: `{,}`, max: `256`).
-
-You can get the title value via `char* pWindowTitle()`.
-
-### Changing Window Background Color
-To change the window background color use `pWindowSetBackground( ... )` function:
-```
-void pWindowSetBackground(unsigned int pRed, unsigned int pGreen, unsigned int pBlue);
-```
-- `unsigned int pRed` (default: `0`):
-  - value `> 255` changes to `255`.
-- `unsigned int pGreen` (default: `0`):
-  - value `> 255` changes to `255`.
-- `unsigned int pBlue` (default: `0`):
-  - value `> 255` changes to `255`.
-
-You can get all the values via:
-- `unsigned int pWindowBackgroundRed()` (from: `unsigned int pRed`),
-- `unsigned int pWindowBackgroundGreen()` (from: `unsigned int pGreen`),
-- `unsigned int pWindowBackgroundBlue()` (from: `unsigned int pBlue`).
-
-## Handling Window Events
-To handle events in your project, include the **{,} Przecinek Window** header file `#include "src/window.h"` at the top of your code.
-
-### Loop Setup
-When creating a window loop you should always use this code:
-```
-  while(pWindowOn()) {
-    pEventHandle();
-    if(!pWindowOn()) { break; }
-
-    /* All your stuff to be checked or updated */
-  }
-```
-- `while(pWindowOn()){ ... }` creates loop only if Window is properly opened,
-- `pEventHandle()` handles all window events,
-- `if(!pWindowOn()) { break; }` makes sure that window wasn't closed before doing your actions.
-
-## Handling Key Events
-To manage key events in your project, include the **{,} Przecinek Window** header file `#include "src/window.h"` at the top of your code.
-
-### Key Press
-To check if certain key was pressed you can use `bool pEventKeyPress( ... )`:
-```
-  bool pEventKeyPress(const char* pKey);
-```
-- `const char* pKey` (value: check **Key Codes**).
-
-If you want to check for two pressed keys (like *Shift+A* or *RAlt+a*) you should use `pEventKeyLast( ... )`:
-```
-  bool pEventKeyLast(const char* pKey);
-```
-- `const char* pKey` (value: check **Key Codes**).
-
-To make it work you should use something like:
-```
-  if(pEventKeyLast("RAlt") && pEventKeyPress("A")) { /* Do something when RAlt Key and A Key were pressed */ }
+pWindow window=pWindowCreate(width,height,mode);
 ```
 
-### Key Hold
-To check if certain key is being hold you can use `bool pEventKeyHold( ... )`:
-```
-  bool pEventKeyHold(const char* pKey);
-```
-- `const char* pKey` (value: check **Key Codes**).
+- **width** [*unsigned int*] Setups Window Width
+- **height** [*unsigned int*] Setups Window Height
+- **mode** [*unsigned int*] Setups Window Mode
+  - Value `== 0` Makes Window Resizable and Minimizable
+  - Value `== 1` Makes Window Minimizable Only
+  - Value `>= 2` Disables Both
 
-You can check if certain key was active via `pEventKeyLast( ... )`:
-```
-  bool pEventKeyLast(const char* pKey);
-```
-- `const char* pKey` (value: check **Key Codes**).
+Every error message returned from this function indicates that no display could be found.
+> [!IMPORTANT]
+> **You can have maximal amount of 64 windows working at the same time**.
 
-### More Key Events
-You can check if Caps Lock is on via `bool pEventCapsOn()`.
+## pWindowSetPosition( ... )
+**This function is used to set the window position on display**.
+
+```
+pWindowSetPosition(&window,x,y);
+```
+
+- **window** [*pWindow**] Selects a Window
+- **x** [*unsigned int*] Setups the Window X Position on Display
+- **y** [*unsigned int*] Setups the Window Y Position on Display
+
+**This function won't work if the window is off**.
+
+## pWindowSetTitle( ... )
+**This function is used to set the window title**.
+
+```
+pWindowSetPosition(&window,"{,}");
+```
+
+- **window** [*pWindow**] Selects a Window
+- **title** [*const char**] Setups the Window Title
+
+**This function won't work if the window is off**.
+
+## pWindowSetBackground( ... )
+**This function is used to set the window background color**.
+
+```
+pWindowSetPosition(&window,red,green,blue);
+```
+
+- **window** [*pWindow**] Selects Window
+- **window.red** [*unsigned int*] Setups the Background Color Red Value
+  - Value `>= 255` Changes to `255`
+- **window.green** [*unsigned int*] Setups the Background Color Green Value
+  - Value `>= 255` Changes to `255`
+- **window.blue** [*unsigned int*] Setups the Background Color Blue Value
+  - Value `>= 255` Changes to `255`
+
+**This function won't work if the window is off**.
+
+## pWindowHandle( ... )
+**This function displays window, updates it and receives global and local input**. It should be used every loop frame. When not using it window might disapear, crash or work weirdly.
+
+```
+while(window.on){
+  pWindowHandle(&window);
+  if(!window.on){ break; }
+}
+```
+
+- **window** [*pWindow**] Selects Window to Update
+
+This function refreshes all window values. **This function won't work if the window is off**.
 
 # Key Code List
 ## Special Keys

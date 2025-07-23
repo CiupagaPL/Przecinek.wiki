@@ -193,6 +193,31 @@ while(window.on){
 
 This function refreshes all window values. **This function won't work if the window is off**.
 
+## pKeyPress( ... )
+**It checks if certain key is pressed for an active window**.
+
+```
+pKeyPress(key);
+```
+
+- **key** [*const char**] Selects Key to Check For
+
+## pKeyHold( ... )
+**It checks if certain key is being hold for an active window**.
+
+```
+pKeyHold(key);
+```
+
+- **key** [*const char**] Selects Key to Check For
+
+## pKeyCaps()
+**It checks if caps lock key is on**.
+
+```
+pKeyCaps();
+```
+
 # Key Code List
 ## Special Keys
   - `"ESC"`, `"esc"` or `"Esc"` for **Escape** Key

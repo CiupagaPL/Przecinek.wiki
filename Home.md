@@ -9,7 +9,7 @@ Remember that Przecinek consists of three main components:
 > Of course you can modify Przecinek structure, so headers might be diffrent for you ^.^
 
 ## Wiki Status
-> Updated for Version (Alpha): **[a1,0]** -> **[a2,0]**;<br>
-> Updated for Version (Unstable): **[None]** -> **[u,3]**;<br>
+> Updated for Version (Alpha): **[a2,0]**;<br>
+> Updated for Version (Unstable): **[u,3]**;<br>
 > Status: **[Work in Progress]**;<br>
-> Last Updated: **22-07-2025**;
+> Last Updated: **23-07-2025**;

@@ -9,7 +9,7 @@
 #include "head/window.h"
 
 int main(void){
-  pDebug(true);
+  przecinek.debug=true;
   pWindow testWindow=pWindowCreate(1280,720,1);
   pWindowSetBackground(&testWindow,255,255,255);
 
@@ -43,7 +43,7 @@ using namespace std;
 #include "head/window.h"
 
 int main(void){
-  pDebug(true);
+  przecinek.debug=true;
   pWindow testWindow=pWindowCreate(1280,720,1);
   pWindowSetBackground(&testWindow,255,255,255);
 
@@ -71,23 +71,29 @@ int main(void){
 ```
 
 # Structure List
-## pStatus / "przecinek"
-`pStatus` is by default used by `przecinek` variable (*yes, I had to name it with the project's name* >.<). **It stores global variables like display parameters and mouse cursor position**.
+## pPrzecinek / "przecinek"
+`pPrzecinek` is by default used by `przecinek` variable (*yes, I had to name it with the project's name* >.<). **It stores global variables**. **It's also used to turn on/off debug mode**. If debug mode is on, then Przecinek will print all warnings and errors to console. On Windows version it'll also open a new terminal window after `pWindowCreate()` function.
 
+- **przecinek.debug** [*bool*] Stores Debug Mode Status<br><br>
 - **przecinek.display.width** [*unsigned int*] Stores Current Display Width
 - **przecinek.display.height** [*unsigned int*] Stores Current Display Height<br><br>
-- **przecinek.cursor.x** [*unsigned int*] Stores Global Cursor X Position
-- **przecinek.cursor.y** [*unsigned int*] Stores Global Cursor Y Position
+- **przecinek.cursor.x** [*int*] Stores Global Cursor X Position
+- **przecinek.cursor.y** [*int*] Stores Global Cursor Y Position
 
-You can access `pStatus`, thought I don't know why would you even want use it c.c
+You can access `pPrzecinek`, thought I don't know why would you even want use it c.c
 
-## pScreen / pCursor
-Those two were only made for `pStatus` structure, thought there might be a case when you can use them.
+## pSize / pPosition
+Those two were only made for `pPrzecinek` structure, thought there might be a case when you can use them.
 
-- **display.width** [*unsigned int*]
-- **display.height** [*unsigned int*]<br><br>
-- **cursor.x** [*unsigned int*]
-- **cursor.y** [*unsigned int*]
+```
+  pSize size;
+  pPosition position;
+```
+
+- **size.width** [*unsigned int*]
+- **size.height** [*unsigned int*]<br><br>
+- **position.x** [*int*]
+- **position.y** [*int*]
 
 ## pWindow
 **This structure stores information about the window you create**. It's returned by `pWindowCreate( ... )` function.
@@ -95,15 +101,15 @@ Those two were only made for `pStatus` structure, thought there might be a case 
 - **window.ID** [*unsigned int*] Modifying it Might Break Current Session; Debug Only<br><br>
 - **window.on** [*bool (semi-read-only)*] Checks if Window is On
 - **window.active** [*bool (semi-read-only)*] Checks if Window is Active<br><br>
-- **window.x** [*unsigned int (semi-read-only)*] Checks for Window X Position
-- **window.y** [*unsigned int (semi-read-only)*] Checks for Window Y Position
+- **window.x** [*int (semi-read-only)*] Checks for Window X Position
+- **window.y** [*int (semi-read-only)*] Checks for Window Y Position
 - **window.width** [*unsigned int (semi-read-only)*] Checks for Window Width
 - **window.height** [*unsigned int (semi-read-only)*] Checks for Window Height
 - **window.mode** [*unsigned int (semi-read-only)*] Indicates Window Mode
   - Value `== 0` Makes Window Resizable and Minimizable
   - Value `== 1` Makes Window Minimizable Only
   - Value `>= 2` Disables Both
-- **window.title** [*char[256] (semi-read-only)*] Checks for the Window Title
+- **window.title** [*char[256] (semi-read-only)*] Checks for the Window Title<br><br>
 - **window.red** [*unsigned int (semi-read-only)*] Checks for the Background Color Red Value
   - Value `>= 255` Changes to `255`
 - **window.green** [*unsigned int (semi-read-only)*] Checks for the Background Color Green Value
@@ -116,16 +122,10 @@ Those two were only made for `pStatus` structure, thought there might be a case 
 
 Many functions use `pWindow` as a parameter. **To properly handle windows existance on screen you should use** `pWindowHandle( ... )` **for every loop frame**.
 > [!IMPORTANT]
-> **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.
+> **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.<br>
+> **Maximal lenght of** `title` **is equal to 256 chars**.
 
 # Function List
-## pDebug()
-**This function indicates if debug mode should be on**. When debug mode is enabled Przecinek outputs potenial errors. Also on Windows version it creates a new terminal window.
-```
-pDebug(on)
-```
-- **on** [*bool*] Turns Debug Mode On/Off
-
 ## pWindowCreate()
 **This function creates a window and returns all of its values**. You should use it after creation of `pWindow` structure. If everything worked fine then a new window should be pushed into your operating system memory.
 
@@ -140,6 +140,9 @@ pWindow window=pWindowCreate(width,height,mode);
   - Value `== 1` Makes Window Minimizable Only
   - Value `>= 2` Disables Both
 
+> [!NOTE]
+> When debug mode is enabled then it automatically creates one console window.
+
 Every error message returned from this function indicates that no display could be found.
 > [!IMPORTANT]
 > **You can have maximal amount of 64 windows working at the same time**.
@@ -152,8 +155,8 @@ pWindowSetPosition(&window,x,y);
 ```
 
 - **window** [*pWindow**] Selects a Window
-- **x** [*unsigned int*] Setups the Window X Position on Display
-- **y** [*unsigned int*] Setups the Window Y Position on Display
+- **x** [*int*] Setups the Window X Position on Display
+- **y** [*int*] Setups the Window Y Position on Display
 
 **This function won't work if the window is off**.
 

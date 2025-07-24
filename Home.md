@@ -12,4 +12,4 @@ Remember that Przecinek consists of three main components:
 > Updated for Version (Alpha): **[a2,0]**;<br>
 > Updated for Version (Unstable): **[u,3]**;<br>
 > Status: **[Finished]**;<br>
-> Last Updated: **23-07-2025**;
+> Last Updated: **24-07-2025**;

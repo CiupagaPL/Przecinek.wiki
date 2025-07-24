@@ -119,6 +119,13 @@ Many functions use `pWindow` as a parameter. **To properly handle windows exista
 > **Changing values like** `title` **or** `red/green/blue` **won't do anything**. **To actually change those values you need to use certain functions**.
 
 # Function List
+## pDebug()
+**This function indicates if debug mode should be on**. When debug mode is enabled Przecinek outputs potenial errors. Also on Windows version it creates a new terminal window.
+```
+pDebug(on)
+```
+- **on** [*bool*] Turns Debug Mode On/Off
+
 ## pWindowCreate()
 **This function creates a window and returns all of its values**. You should use it after creation of `pWindow` structure. If everything worked fine then a new window should be pushed into your operating system memory.
 

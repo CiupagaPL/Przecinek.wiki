@@ -202,6 +202,12 @@ while(window.on){
 - **window** [*pWindow**] Selects Window to Update
 
 This function refreshes all window values. **This function won't work if the window is off**.
+## pWindowClose()
+**This function is used to close window without the user input**.
+```
+  pWindowClose(&window);
+```
+**This function will return warning if the window is off**.
 
 ## pKeyPress()
 **It checks if certain key is pressed for an active window**.
@@ -212,6 +218,7 @@ pKeyPress(key);
 
 - **key** [*const char**] Selects Key to Check For
 
+**This function will return warning if the key is invalid**.
 ## pKeyHold()
 **It checks if certain key is being hold for an active window**.
 
@@ -221,6 +228,7 @@ pKeyHold(key);
 
 - **key** [*const char**] Selects Key to Check For
 
+**This function will return warning if the key is invalid**.
 ## pKeyCaps()
 **It checks if caps lock key is on**.
 

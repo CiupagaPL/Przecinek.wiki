@@ -11,5 +11,5 @@ Remember that Przecinek consists of three main components:
 ## Wiki Status
 > Updated for Version (Alpha): **[a2,1]**;<br>
 > Updated for Version (Unstable): **[u,4]**;<br>
-> Status: **[Finished]**;<br>
-> Last Updated: **25-07-2025**;
+> Status: **[Need To Rewrite It Fot The Third Time X.X]**;<br>
+> Last Updated: **24-08-2025**;
